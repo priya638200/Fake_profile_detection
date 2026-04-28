@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Profile Input</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Profile Information</h1>
+    <form id="profileForm">
+      
+      <div class="form-grid">
+        <!-- User Name -->
+        <div class="form-group">
+          <label for="user_name">User Name</label>
+          <input type="text" id="user_name" name="user_name" placeholder="Enter user name" required>
+        </div>
+
+        <!-- Screen Name -->
+        <div class="form-group">
+          <label for="screen_name">Screen Name</label>
+          <input type="text" id="screen_name" name="screen_name" placeholder="Enter screen name" required>
+        </div>
+
+        <!-- Followers -->
+        <div class="form-group">
+          <label for="followers_count">Followers Count</label>
+          <input type="number" id="followers_count" name="followers_count" placeholder="0" required>
+        </div>
+
+        <!-- Friends -->
+        <div class="form-group">
+          <label for="friends_count">Friends Count</label>
+          <input type="number" id="friends_count" name="friends_count" placeholder="0" required>
+        </div>
+
+        <!-- Post Count -->
+        <div class="form-group">
+          <label for="post_count">Post Count</label>
+          <input type="number" id="post_count" name="post_count" placeholder="0" required>
+        </div>
+
+        <!-- Language -->
+        <div class="form-group">
+          <label for="lang">Language</label>
+          <select id="lang" name="lang">
+            <option value="en">English</option>
+            <option value="it">Italian</option>
+            <option value="fr">French</option>
+            <option value="es">Spanish</option>
+            <option value="de">German</option>
+          </select>
+        </div>
+
+        <!-- Location -->
+        <div class="form-group">
+          <label for="location">Location</label>
+          <input type="text" id="location" name="location" placeholder="City, Country">
+        </div>
+
+        <!-- Checkboxes -->
+        <div class="form-group checkbox">
+          <input type="checkbox" id="default_profile_image" name="default_profile_image">
+          <label for="default_profile_image">Default Profile Image</label>
+        </div>
+
+        <div class="form-group checkbox">
+          <input type="checkbox" id="profile_use_background_image" name="profile_use_background_image">
+          <label for="profile_use_background_image">Use Background Image</label>
+        </div>
+
+        <!-- Description -->
+        <div class="form-group form-wide">
+          <label for="description">Description</label>
+          <textarea id="description" name="description" rows="3" placeholder="Enter bio..."></textarea>
+        </div>
+
+        <!-- Created At -->
+        <div class="form-group">
+          <label for="created_at">Created At</label>
+          <input type="date" id="created_at" name="created_at" required>
+        </div>
+
+        <!-- Verified -->
+        <div class="form-group checkbox">
+          <input type="checkbox" id="verified" name="verified">
+          <label for="verified">Verified</label>
+        </div>
+      </div>
+
+      <!-- Submit -->
+      <div class="form-submit">
+        <button type="submit">Submit Profile</button>
+      </div>
+    </form>
+
+    <!-- Result Box -->
+    <div id="result" style="margin-top:20px; font-weight:bold;"></div>
+  </div>
+
+  <script>
+    document.getElementById("profileForm").addEventListener("submit", async function(event) {
+      event.preventDefault(); // stop normal form submit
+
+      const formData = new FormData(this);
+      const data = {};
+
+      // Convert formData → JSON
+      formData.forEach((value, key) => {
+        if (value === "on") value = true; // checkboxes
+        data[key] = value;
+      });
+
+      // Special handling for checkboxes (unchecked won't appear in formData)
+      data["default_profile_image"] = document.getElementById("default_profile_image").checked;
+      data["profile_use_background_image"] = document.getElementById("profile_use_background_image").checked;
+      data["verified"] = document.getElementById("verified").checked;
+
+      try {
+        const response = await fetch("/predict", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        // Safe handling for undefined or missing values
+        const confidence_genuine = typeof result.confidence_genuine === "number" ? result.confidence_genuine.toFixed(3) : "N/A";
+        const confidence_fake = typeof result.confidence_fake === "number" ? result.confidence_fake.toFixed(3) : "N/A";
+        const prediction = result.prediction || "Unknown";
+
+        document.getElementById("result").innerHTML = `
+          Prediction: <span style="color:${prediction === "Fake" ? "red" : "green"}">
+            ${prediction}
+          </span><br>
+          Confidence (Genuine): ${confidence_genuine} <br>
+          Confidence (Fake): ${confidence_fake}
+        `;
+      } catch (err) {
+        document.getElementById("result").innerHTML = "⚠️ Error: " + err;
+      }
+    });
+  </script>
+</body>
+</html>

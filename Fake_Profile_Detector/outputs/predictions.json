@@ -1,0 +1,62 @@
+[
+  {
+    "screen_name": "alex_smith123",
+    "prediction": "Fake",
+    "confidence_genuine": 0.1684,
+    "confidence_fake": 0.8316
+  },
+  {
+    "screen_name": "jordan_lee",
+    "prediction": "Genuine",
+    "confidence_genuine": 0.7724,
+    "confidence_fake": 0.2276
+  },
+  {
+    "screen_name": "taylor_brown99",
+    "prediction": "Fake",
+    "confidence_genuine": 0.1604,
+    "confidence_fake": 0.8396
+  },
+  {
+    "screen_name": "morgan_patel99",
+    "prediction": "Fake",
+    "confidence_genuine": 0.2743,
+    "confidence_fake": 0.7257
+  },
+  {
+    "screen_name": "casey_davis",
+    "prediction": "Genuine",
+    "confidence_genuine": 0.99,
+    "confidence_fake": 0.01
+  },
+  {
+    "screen_name": "jamie_garcia77",
+    "prediction": "Fake",
+    "confidence_genuine": 0.2402,
+    "confidence_fake": 0.7598
+  },
+  {
+    "screen_name": "chris_nguyen",
+    "prediction": "Genuine",
+    "confidence_genuine": 0.9131,
+    "confidence_fake": 0.0869
+  },
+  {
+    "screen_name": "sam_johnson_88",
+    "prediction": "Fake",
+    "confidence_genuine": 0.1812,
+    "confidence_fake": 0.8188
+  },
+  {
+    "screen_name": "patel_lee",
+    "prediction": "Genuine",
+    "confidence_genuine": 0.9859,
+    "confidence_fake": 0.0141
+  },
+  {
+    "screen_name": "morgan_davis",
+    "prediction": "Fake",
+    "confidence_genuine": 0.174,
+    "confidence_fake": 0.826
+  }
+]
